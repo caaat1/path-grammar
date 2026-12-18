@@ -7,7 +7,7 @@ Written for working developers, as a long article, in the form of an experience 
 1. **The blur.** Open a folder called `user` and find `admin`, `avatar` and `settings`. An admin is a user; the other two belong to one. Nothing in the path tells you, so everyone guesses, and each new file is placed by taste.
 2. **The grammar.** Two forms, one test, and names that follow from paths. _Drafted in [paper.md](paper.md)._
 3. **What already exists.** Thesaurus standards use the same "is a" test. Studies of personal files show folders used to break projects into parts. Zeitwerk and PSR-4 tie names to paths. An early note says these are not the route groups of Next.js and SvelteKit. See [source.md](source.md).
-4. **Cases from real projects.**
+4. **Cases from real projects.** _Drafted in [paper.md](paper.md)._
    - "Not found" is no route, so its handler doesn't sit among the routes.
    - A handler map is no route either, and asking where it belonged helped separate a general service from the app.
    - A path that was read backwards, and what made it easy to misread.
@@ -19,6 +19,7 @@ Written for working developers, as a long article, in the form of an experience 
 
 ## Open
 
+- Once the projects behind section 4 are finished, link to them as live examples.
 - Does "Say it once" in section 2 state the rule correctly?
 - Should the `user` example give way to a real one, such as `url/pathname` beside `url/(pathname)/rooted`?
 - Section 6 needs the methodist's consent, and notes taken while the adoption is fresh.
