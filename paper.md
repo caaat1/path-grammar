@@ -78,7 +78,7 @@ An admin is a user, and an avatar belongs to one. The last line answers a questi
 
 That is TypeScript, which I use most. The dots of a relative path can hide the mark, but only from files inside the same folder, and those show it in their own path. What does hide it is a package that hands everything out through one entry.
 
-I also tried putting the relation into the names, with an extra word between the parts. It would have closed even that gap. But it made long names longer and cost them their elegance, all for a problem I never had, so I let it go.
+I also tried putting the relation into the names, with a sign, as in `User$Admin` or `User_Admin`, or with a word, as in `UserKindAdmin`. It would have closed even that gap. But whatever marks the relation is no longer free for real names. If there is also a type called `UserKind`, is `UserKindAdmin` an admin, or something that belongs to `UserKind`? The odds are low, but so were the odds of the problem it solved. And the names got longer and lost their elegance, so I let it go.
 
 That's the whole grammar: two forms, one sentence to test them, and names that follow.
 
