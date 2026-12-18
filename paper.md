@@ -1,4 +1,6 @@
-# Is a, or belongs to? Folder paths that say which
+# "Is a" or "belongs to"? Folder paths that say which
+
+**In short.** A folder inside another one can mean two things: it _is a_ kind of the outer one, or it _belongs to_ it. Ordinary paths don't say which, so people guess. In this grammar, the path says it: `(user)/admin` means that an admin is a user, and `user/avatar` means that an avatar belongs to one. Names follow from the paths, as in `UserAdmin`. I find my way through my own files faster now, but nobody has measured it. If you keep only one thing from this article, keep the question: _is it one, or does it belong to one?_
 
 ## The blur
 
