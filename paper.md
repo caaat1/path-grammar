@@ -1,8 +1,37 @@
 # Is a, or belongs to? Folder paths that say which
 
+## The blur
+
+Open a folder called `user` in almost any project, and you may find something like this:
+
+```text
+user/
+  admin/
+  avatar/
+  guest/
+  settings/
+```
+
+Four folders, side by side, all looking alike. But they are not alike. An admin is a user, and so is a guest. An avatar is not a user. It belongs to one, and so do the settings.
+
+The folder tree tells you that all four have something to do with `user`. It doesn't tell you what. You worked it out yourself, because you know what the words mean.
+
+That stops working as soon as the words get less obvious:
+
+- `order/return`: is a return a kind of order, or something that happens to an order?
+- `message/template`: is it a message that serves as a template, or a template for writing messages?
+
+Whoever made the folder knew the answer. The path didn't keep it. So the next person guesses, and places the next file by that guess. Someone else guesses differently. Nobody has done anything wrong, and still the structure slowly stops meaning anything.
+
+The distinction itself is old. Librarians, who have been arranging things for much longer than programmers, [separate these relations](https://marciazeng.metadataetc.org/Z3919/43hierarchy.htm) in their standards: one thing can be a _kind_ of another, or a _part_ of it. Ordinary folders blur the two, because there is nowhere to write down which one you mean.
+
+This article is about what happened when I gave it a place, and made every path say which relation it stands for. It took me several years to arrive here. What came out is small: two forms, one question to ask, and names that follow from the path.
+
+It is a report, not a standard. I'll show you the grammar, some cases where it helped and one where it went wrong, and two ways to write it down. One of those uses parentheses in folder names. If you know them from Next.js or SvelteKit, set that meaning aside for now, because here they mean something else.
+
 ## The grammar
 
-A folder path already says that two things are related. It doesn't say how. The grammar adds that missing piece with one mark: parentheses around the name of a folder that holds _kinds_ of something. Parentheses are one way to write it. Another comes [later](#notation).
+The grammar adds the missing piece with one mark: parentheses around the name of a folder that holds _kinds_ of something. Parentheses are one way to write it. Another comes [later](#notation).
 
 ```text
 user/
