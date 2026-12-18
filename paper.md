@@ -29,6 +29,8 @@ This article is about what happened when I gave it a place, and made every path 
 
 It is a report, not a standard. I'll show you the grammar, some cases where it helped and one where it went wrong, and two ways to write it down. One of those uses parentheses in folder names. If you know them from Next.js or SvelteKit, set that meaning aside for now, because here they mean something else.
 
+I wrote this with an AI assistant. The grammar and the experience are mine. The assistant drafted the text, looked for related work and tested the marks, and I steered it and approved every section. It also appears in one of the cases, and not at its best.
+
 ## The grammar
 
 The grammar adds the missing piece with one mark: parentheses around the name of a folder that holds _kinds_ of something. Parentheses are one way to write it. Another comes [later](#notation).
