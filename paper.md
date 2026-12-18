@@ -66,6 +66,40 @@ The order runs from general to specific, so it's `UserAdmin` rather than `AdminU
 
 That's the whole grammar: two forms, one sentence to test them, and names that follow.
 
+## What already exists
+
+Very little here is new on its own. Three groups of people have worked on parts of it, mostly without meeting each other.
+
+### Librarians
+
+People who build thesauri had to solve this long ago. The American standard for them, [ANSI/NISO Z39.19](https://www.niso.org/publications/ansiniso-z3919-2005-r2010), says that a hierarchy can stand for three "logically different and mutually exclusive" relations. Two of them concern us here: a kind of something, and a part of something. (The third is a single named instance, as Cinderella is of fairy tales.)
+
+It calls the first one "IsA", and gives a simple test: say "[narrower term] is a [broader term]". Then it adds a second look. All cacti are succulent plants, so cacti belong under succulents. But only some cacti are desert plants, so they don't belong under desert plants, even though the two often go together. That is the same rule as "a kind narrows" above, with better examples than mine.
+
+There are two differences. In the standard, marking which relation you mean is optional. In this grammar, you can't write a path without doing it. And the standard is stricter about parts. A carburetor isn't filed under cars, because other machines have carburetors too. My plain folder is more relaxed: it holds whatever belongs to a thing, whether that's a part, a setting or a helper.
+
+The standard also says this about notation: "To eliminate problems in filing and searching, parentheses should be avoided in controlled vocabularies whenever possible." It warns that a search might take them for grouping. [Further down](#what-the-two-suggested-marks-cost), you'll see that exact problem in today's tools.
+
+### People with too many files
+
+Researchers have watched how people use folders for decades, and both relations turn up, side by side.
+
+In [one study](https://digital.lib.washington.edu/dspace/handle/1773/2031), project folders were mostly a project broken into its parts. A folder for planning a wedding held one folder for each thing to decide. In [another](https://doi.org/10.1093/iwc/iww042), some people grouped files by what they were, such as music or photographs, while others made a folder for each element of a project. Many of those stayed empty for as long as the study ran. They were there to show what the project would need.
+
+One participant described his project folders as "like a taxonomy of things". A taxonomy is made of kinds. His folders, as I read the study, were made of parts. I don't think he was confused. He simply had no way to write the difference down, and neither does anyone else who uses ordinary folders.
+
+### Programmers
+
+Tying names to paths is common practice. Ruby's [Zeitwerk](https://github.com/fxn/zeitwerk) expects `my_gem/foo.rb` to define `MyGem::Foo`. PHP's [PSR-4](https://www.php-fig.org/psr/psr-4/) has a similar rule for classes. Both do it so that code can be found and loaded, and both get the benefit you saw above: from a name, you know where the file is. Neither says how a folder relates to the one above it.
+
+Parentheses in folder names aren't new either. In [Next.js](https://nextjs.org/docs/app/api-reference/file-conventions/route-groups) they mark a folder that "is for organizational purposes" and is left out of the address, and [SvelteKit](https://svelte.dev/docs/kit/advanced-routing) uses them in much the same way. It's the same sign with a different meaning, so it's worth saying out loud in any project where the two might meet.
+
+### What is left
+
+So librarians have the distinction, but not in folders. People have the folders, but no way to mark the distinction. Programmers have names that follow paths, but paths that don't say what they mean.
+
+Putting the three together is what this article is about. I haven't found anyone who did it before. That may only mean I haven't looked in the right place, and if you know of someone, I'd be glad to hear.
+
 ## Cases
 
 Rules look convincing next to examples invented for them. These three cases come from my own projects. Each one began as a small question about where a file should go.

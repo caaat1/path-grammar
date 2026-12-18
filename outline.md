@@ -6,7 +6,7 @@ Written for working developers, as a long article, in the form of an experience 
 
 1. **The blur.** Open a folder called `user` and find `admin`, `avatar` and `settings`. An admin is a user; the other two belong to one. Nothing in the path tells you, so everyone guesses, and each new file is placed by taste. _Drafted in [paper.md](paper.md)._
 2. **The grammar.** Two forms, one test, and names that follow from paths. _Drafted in [paper.md](paper.md)._
-3. **What already exists.** Thesaurus standards use the same "is a" test. Studies of personal files show folders used to break projects into parts. Zeitwerk and PSR-4 tie names to paths. An early note says these are not the route groups of Next.js and SvelteKit. See [source.md](source.md).
+3. **What already exists.** Librarians separate the two relations, but not in folders; people use both in folders, unmarked; programmers tie names to paths. See [source.md](source.md). _Drafted in [paper.md](paper.md)._
 4. **Cases from real projects.** _Drafted in [paper.md](paper.md)._
    - "Not found" is no route, so its handler doesn't sit among the routes.
    - A handler map is no route either, and asking where it belonged helped separate a general service from the app.
@@ -19,6 +19,7 @@ Written for working developers, as a long article, in the form of an experience 
 
 ## Open
 
+- Section 7 should say that "belongs to" is wider than the whole-part relation of the thesaurus standard, and what that costs.
 - Once the projects behind section 4 are finished, link to them as live examples.
 - Does "Say it once" in section 2 state the rule correctly?
 - Should the `user` example give way to a real one, such as `url/pathname` beside `url/(pathname)/rooted`?
