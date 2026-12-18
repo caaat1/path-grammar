@@ -66,6 +66,8 @@ user/
 
 The order runs from general to specific, so it's `UserAdmin` rather than `AdminUser`, and related names sort together. It also works in reverse: seeing a name in the code, you can nearly always tell where its file is. The only thing the name doesn't tell you is the relation. `UserAdmin` and `UserAvatar` look alike, and only the path shows that one is a user and the other isn't.
 
+You'd expect that to cause trouble. In several years of working my way here, and about a year of using the grammar in earnest, it hasn't once. I checked two of my projects, nearly 1,800 files together, and no two paths differ only by their marks. I think the language does most of the work: nobody takes an avatar for a user. Where the words are less clear, as in `MessageTemplate`, the import settles it. At least in TypeScript, which I use most, a file elsewhere has to write `message/template` or `(message)/template` to get there. The dots of a relative path hide that step only from files inside the same folder, and those show it in their own path. What does hide it is a package that hands everything out through one entry.
+
 That's the whole grammar: two forms, one sentence to test them, and names that follow.
 
 ## What already exists
