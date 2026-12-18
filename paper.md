@@ -273,6 +273,8 @@ I like this grammar, so I'm not its best judge. Here is what I know speaks again
 
 **Nothing checks it.** A compiler will tell you that an import is broken. It won't tell you that "not found" is no route. Every path is a claim, and a wrong claim looks as tidy as a right one. The only check is somebody saying the sentence aloud.
 
+**One thing can need two folders.** `user` and `(user)` have to be spelled alike, and nothing ties them together. I use a VS Code extension, [Folder Templates](https://marketplace.visualstudio.com/items?itemName=huuums.vscode-fast-folder-structure), set up to create both from a single word. When I've made the pair by hand, I have sometimes mistyped one of them. It never got far. My spell checker doesn't look at folder names, but it does look at code, and the typo had travelled into the names and the imports. That is a quiet benefit of names that follow paths: each word is written more than once. Only a typo that makes another real word would slip through.
+
 **It has to be learned.** The rules are few, but they have to be known. I've shown how a mark can be read backwards by someone who had the rules in writing. To a newcomer who hasn't seen them, the parentheses are just noise.
 
 **Paths and names get long.** One idea per folder means many folders, and names that follow paths grow with them. An editor takes away most of the typing, but not the reading.
