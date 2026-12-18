@@ -244,3 +244,31 @@ I tested other marks before settling on these. Perhaps you will see something in
 - **Quotes and backticks** are removed or executed by shells.
 
 I prefer parentheses today, and I still haven't stopped looking. That is the strength of keeping the idea apart from its notation: I can change the mark without changing my mind about where anything goes.
+
+## Limits
+
+I like this grammar, so I'm not its best judge. Here is what I know speaks against it.
+
+**Nobody has measured it.** I move through my own files faster than I used to. But I also built the structure, and I know where everything is. A fair test would take people who know neither project, give them ten files to find in one built this way and ten in an ordinary one, and time them. I haven't done that. Until someone does, take the speed as one person's impression.
+
+**"Belongs to" says little.** A part, a setting, a helper and a function that works on the thing all end up in the plain folder. The plain form really promises only one thing: what's inside is _not_ a kind. I have tried to be content with that. Two relations can be learned in a minute, and I doubt that five could.
+
+**A tree has room for one answer.** A piano is a stringed instrument, and it is also a percussion instrument. The thesaurus standard files it under both. Folders make you choose: you pick the branch where the thing lives whole, and the other truth goes unsaid.
+
+**Nothing checks it.** A compiler will tell you that an import is broken. It won't tell you that "not found" is no route. Every path is a claim, and a wrong claim looks as tidy as a right one. The only check is somebody saying the sentence aloud.
+
+**It has to be learned.** The rules are few, but they have to be known. I've shown how a mark can be read backwards by someone who had the rules in writing. To a newcomer who hasn't seen them, the parentheses are just noise.
+
+**Paths and names get long.** One idea per folder means many folders, and names that follow paths grow with them. An editor takes away most of the typing, but not the reading.
+
+### When not to bother
+
+- **The project is small,** or won't live long. If you can see all the files at once, you don't need a grammar for them.
+- **A framework decides** where files go. Follow the framework.
+- **The team doesn't want it.** A grammar only one person speaks is worse than none, because everyone else will read meaning into marks that were placed by accident.
+
+## The question that stays
+
+You can take any part of this and leave the rest. Use other marks, or no marks at all. Keep your names as they are.
+
+But the next time you create a folder inside another one, ask which it is: _is it one, or does it belong to one?_ If you can answer at once, the path is probably right. If you can't, the trouble isn't the folder. You have just found something about your project that nobody has decided yet.

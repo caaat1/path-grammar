@@ -13,13 +13,12 @@ Written for working developers, as a long article, in the form of an experience 
    - A path that was read backwards, and what made it easy to misread.
 5. **Notation.** Two suggested marks, parentheses and `=`, chosen by how they sort, with what each one costs; where a mark can sit; other candidates. The idea doesn't depend on any of them. _Drafted in [paper.md](paper.md)._
 6. **Beyond code.** A language methodist adopts it for work files: what was kept, what was dropped, and what that says about the essential part.
-7. **Limits.** One author, no measurements yet, and a "belongs to" that covers several different relations. When not to bother: small projects, or teams that won't share the habit.
+7. **Limits.** One author, no measurements yet, and a "belongs to" that covers several different relations. When not to bother: small projects, or teams that won't share the habit. _Drafted in [paper.md](paper.md)._
 
-**Closing thought.** The notation is optional. The question "is it one, or does it belong to one?" is not.
+**Closing thought.** The notation is optional. The question "is it one, or does it belong to one?" is not. _Drafted in [paper.md](paper.md)._
 
 ## Open
 
-- Section 7 should say that "belongs to" is wider than the whole-part relation of the thesaurus standard, and what that costs.
 - Once the projects behind section 4 are finished, link to them as live examples.
 - Does "Say it once" in section 2 state the rule correctly?
 - Should the `user` example give way to a real one, such as `url/pathname` beside `url/(pathname)/rooted`?
