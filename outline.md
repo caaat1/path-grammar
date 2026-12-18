@@ -11,7 +11,7 @@ Written for working developers, as a long article, in the form of an experience 
    - "Not found" is no route, so its handler doesn't sit among the routes.
    - A handler map is no route either, and asking where it belonged helped separate a general service from the app.
    - A path that was read backwards, and what made it easy to misread.
-5. **Notation.** Parentheses against `=`: how each one sorts, reads and survives shells and glob patterns. The idea doesn't depend on either.
+5. **Notation.** Two suggested marks, parentheses and `=`, chosen by how they sort, with what each one costs; where a mark can sit; other candidates. The idea doesn't depend on any of them. _Drafted in [paper.md](paper.md)._
 6. **Beyond code.** A language methodist adopts it for work files: what was kept, what was dropped, and what that says about the essential part.
 7. **Limits.** One author, no measurements yet, and a "belongs to" that covers several different relations. When not to bother: small projects, or teams that won't share the habit.
 

@@ -2,7 +2,7 @@
 
 ## The grammar
 
-A folder path already says that two things are related. It doesn't say how. The grammar adds that missing piece with one mark: parentheses around the name of a folder that holds _kinds_ of something.
+A folder path already says that two things are related. It doesn't say how. The grammar adds that missing piece with one mark: parentheses around the name of a folder that holds _kinds_ of something. Parentheses are one way to write it. Another comes [later](#notation).
 
 ```text
 user/
@@ -92,3 +92,92 @@ Two habits have helped since. Before arguing from the grammar, quote its written
 ### What the cases share
 
 None of these questions was about folders. One was about what counts as a route, one about what the app owns, and one about what a mark refers to. The folders only made the questions hard to avoid.
+
+## Notation
+
+The grammar needs a way to mark a folder that holds kinds. It doesn't much care which. I suggest two marks, because these are the two I have really worked with:
+
+- **parentheses:** `(user)/admin`
+- **an equals sign:** `user=/admin`
+
+Both say "an admin is a user". I also tried a plus sign for a short while, and other marks and positions come up below. I don't insist on any of them, and a better one may well exist. What I do insist on is that the path says which relation it means. How it says so is open.
+
+A good mark should do four things:
+
+- **read** as "these are kinds of X" without a legend;
+- **sort** somewhere useful in a file list;
+- **survive** shells, glob patterns, URLs and version control;
+- **stay out of names.** If the mark can't appear in an identifier, a folder can never be confused with a name.
+
+### Let sorting choose
+
+The two marks sort differently, and you can use that. Here is the same folder written both ways:
+
+```text
+(animal)/        account/
+(user)/          animal/
+account/         animal=/
+animal/          user/
+user/            user=/
+```
+
+**Parentheses gather the kinds at the top.** They come before letters, so on every level the containers lead. That helps when you go down through several kinds in a row, as in `(element)/(builtIn)/(predefined)/(tagName)/(h)/1`. At each step, the next folder is already at the top.
+
+**An equals sign keeps the kinds beside their base.** `user=` sits next to `user`, or very near it, so you see a thing and its kinds together. That helps when you move between the two, or when a folder holds many different things and only a few of them have kinds.
+
+So the question is how you move through your files: mostly down through kinds, or mostly across between a thing and its kinds. Whichever you choose, use one mark in a project, not both.
+
+Sorting by spelling isn't a new trick. In [a 2005 study of project folders](https://digital.lib.washington.edu/dspace/handle/1773/2031), some participants put "aa" in front of a folder's name to force it to the top of the list.
+
+### Where the mark sits
+
+Parentheses wrap the name and the equals sign follows it. A mark can also lead the name, or join two names into one:
+
+| Position     | Example          | Where it sorts              |
+| ------------ | ---------------- | --------------------------- |
+| **Wrapping** | `(node)/element` | before all plain folders    |
+| **Leading**  | `+node/element`  | before all plain folders    |
+| **Trailing** | `node=/element`  | beside its base, or near it |
+| **Joining**  | `node.element`   | right after its base        |
+
+So it is mostly the position, not the sign, that decides how a mark sorts. A leading plus gathers the kinds at the top just as parentheses do.
+
+Joining is the odd one out, and I have tried it too. It removes the container altogether. Kinds, and kinds of kinds, stand side by side:
+
+```text
+node/
+node.element/
+node.element.builtIn/
+```
+
+The whole ladder is visible in one list, in the right order, without opening a single folder. The price is that names grow with every level and repeat what stands above them, and renaming a base means renaming all its kinds. The dot has a problem of its own: to a programmer, `node.element` looks like a property, "the element of a node", which is the opposite of what it should say. Another joining sign might avoid that.
+
+### What the two suggested marks cost
+
+|                         | `(user)/admin`           | `user=/admin`     |
+| ----------------------- | ------------------------ | ----------------- |
+| Glob patterns           | some tools misread it    | fine              |
+| Bash, unquoted          | syntax error             | fine              |
+| PowerShell, unquoted    | runs `user` as a command | fine              |
+| Windows `cmd`, unquoted | fine                     | splits the path   |
+| Git Bash on Windows     | fine                     | rewrites the path |
+
+A syntax error is a good failure: you see it, add quotes, and move on. The quiet failures cost more, and each mark has one.
+
+Some JavaScript tools match files with a library that treats parentheses in a pattern as grouping. There, `src/(user)/**` doesn't match the folder `(user)`. It matches the plain `user` beside it, which in this grammar very often exists. Nothing fails. The tool just works on the wrong files. Writing the pattern as `src/[(]user[)]/**` fixed it in every matcher I tested.
+
+Git Bash on Windows takes `user=/admin` for a variable holding a path, and helpfully rewrites it to `user=C:/Program Files/Git/admin`. In one of my projects a linter was run that way. It reported no problems, because it had found no files.
+
+There is one more cost, and it is about people. Next.js and SvelteKit already give parentheses a meaning in their route folders: a group that is left out of the address. An equals sign is no way out, because there an ordinary folder name becomes part of the address. Inside route folders, follow the framework, and use the grammar everywhere else.
+
+### If you want to look further
+
+I tested other marks before settling on these. Perhaps you will see something in them that I missed.
+
+- **A plus sign** passed every test, both trailing (`user+/admin`) and leading (`+user/admin`). The trailing one I tried in real code, the leading one only in tests. Its weakness is that it says nothing by itself: you have to be told that `+` means "kinds".
+- **Plurals** (`users/admin`) read most naturally, until you meet _aircraft_, which is its own plural.
+- **`#`, `%` and `&`** already mean something to URLs or shells, and break there.
+- **`_` and `$`** are allowed in names, so they can't be told apart from one.
+- **Quotes and backticks** are removed or executed by shells.
+
+I prefer parentheses today, and I still haven't stopped looking. That is the strength of keeping the idea apart from its notation: I can change the mark without changing my mind about where anything goes.
