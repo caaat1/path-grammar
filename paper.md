@@ -174,6 +174,18 @@ Two habits have helped since. Before arguing from the grammar, quote its written
 
 None of these questions was about folders. One was about what counts as a route, one about what the app owns, and one about what a mark refers to. The folders only made the questions hard to avoid.
 
+## What it adds up to
+
+So far I've talked about finding things. Over time, though, the code itself changed. I think it got better, and I think I know some of the reasons.
+
+**One small question, asked everywhere.** The split has only two sides, and placing one folder decides very little. But the two projects I checked hold almost 1,200 folders inside other folders, and each is an answer to the same question. Most answers take a second. Now and then there isn't one, and it turns out that the code is mixing two things, as in the cases above. It's good to learn that early, while it's still cheap to fix.
+
+**Doubt multiplies with depth.** Without marks, a folder inside another can be read in two ways. One level more makes four, then eight. A typical file in those projects sits four steps deep, which makes sixteen readings. The words rule out most of them. But suppose you judge each step right nine times out of ten: you'd still get the whole path right only two times out of three. With marks, every step says what it means, however deep you go. A step can still be wrong, and then it misleads everything below it. But you can check each one by itself.
+
+**Speed and quality feed each other.** When things are easy to find, I look instead of guessing, and I don't write again what already exists.
+
+**It doesn't work alone.** Names that follow paths, one idea per folder and strict automatic checks all lean on each other. I can't say how much each of them contributes.
+
 ## Notation
 
 The grammar needs a way to mark a folder that holds kinds. It doesn't much care which. I suggest two marks, because these are the two I have really worked with:
@@ -267,7 +279,7 @@ I prefer parentheses today, and I still haven't stopped looking. That is the str
 
 I like this grammar, so I'm not its best judge. Here is what I know speaks against it.
 
-**Nobody has measured it.** I move through my own files faster than I used to. But I also built the structure, and I know where everything is. A fair test would take people who know neither project, give them ten files to find in one built this way and ten in an ordinary one, and time them. I haven't done that. Until someone does, take the speed as one person's impression.
+**Nobody has measured it.** I move through my own files faster than I used to. But I also built the structure, and I know where everything is. A fair test would take people who know neither project, give them ten files to find in one built this way and ten in an ordinary one, and time them. I haven't done that. Until someone does, take the speed as one person's impression. The same goes for quality. I changed several habits at once, and I have no copy of my projects written without them.
 
 **"Belongs to" says little.** A part, a setting, a helper and a function that works on the thing all end up in the plain folder. The plain form really promises only one thing: what's inside is _not_ a kind. I have tried to be content with that. Two relations can be learned in a minute, and I doubt that five could.
 
@@ -278,6 +290,8 @@ I like this grammar, so I'm not its best judge. Here is what I know speaks again
 **One thing can need two folders.** `user` and `(user)` have to be spelled alike, and nothing ties them together. I use a VS Code extension, [Folder Templates](https://marketplace.visualstudio.com/items?itemName=huuums.vscode-fast-folder-structure), set up to create both from a single word. When I've made the pair by hand, I have sometimes mistyped one of them. It never got far. My spell checker doesn't look at folder names, but it does look at code, and the typo had travelled into the names and the imports. That is a quiet benefit of names that follow paths: each word is written more than once. Only a typo that makes another real word would slip through.
 
 **It has to be learned.** The rules are few, but they have to be known. I've shown how a mark can be read backwards by someone who had the rules in writing. To a newcomer who hasn't seen them, the parentheses are just noise.
+
+**It takes time.** A question that is always there keeps asking. In a recent stretch of work on one project, about one commit in four moved a file. I think it pays off, but it isn't free.
 
 **Paths and names get long.** One idea per folder means many folders, and names that follow paths grow with them. An editor takes away most of the typing, but not the reading.
 
