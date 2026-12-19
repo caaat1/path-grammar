@@ -57,6 +57,19 @@ user/
 
 **Say it once.** An admin's avatar is also an image, but `(user)/admin/avatar` doesn't have to say so. Each thing states what it is in one place, on the branch where it lives whole. Anything below that is simply placed with its owner.
 
+**Two kinds at once.** There is one exception. A piano is a stringed instrument, and it is also a percussion instrument. You don't have to choose. The piano itself still has one place, above both kinds, and each kind gets only the part that concerns it:
+
+```text
+(instrument)/
+  piano/           the piano itself
+  (percussion)/
+    piano/         the part with the hammers
+  (stringed)/
+    piano/         the part with the strings
+```
+
+Every path is true, and the shortest one leads to the piano itself. Taking a piano apart needs care: whatever concerns both kinds stays above, and nothing is written twice. But that is the price of a good purchase. You pay it once, and from then on, in my experience, it's smooth sailing.
+
 **Names follow paths.** Join the words of the path, drop the parentheses, and you have the name. A file called `type.ts` or `function.ts` adds no word to the name. It only says what sort of thing is inside. What a function does comes last in the path and first in its name.
 
 | Path                            | Name            |
@@ -92,7 +105,7 @@ Very little here is new on its own. Three groups of people have worked on parts 
 
 People who build thesauri had to solve this long ago. The American standard for them, [ANSI/NISO Z39.19](https://www.niso.org/publications/ansiniso-z3919-2005-r2010), says that a hierarchy can stand for three "logically different and mutually exclusive" relations. Two of them concern us here: a kind of something, and a part of something. (The third is a single named instance, as Cinderella is of fairy tales.)
 
-It calls the first one "IsA", and gives a simple test: say "[narrower term] is a [broader term]". Then it adds a second look. All cacti are succulent plants, so cacti belong under succulents. But only some cacti are desert plants, so they don't belong under desert plants, even though the two often go together. That is the same rule as "a kind narrows" above, with better examples than mine.
+It calls the first one "IsA", and gives a simple test: say "[narrower term] is a [broader term]". Then it adds a second look. All cacti are succulent plants, so cacti belong under succulents. But only some cacti are desert plants, so they don't belong under desert plants, even though the two often go together. That is the same rule as "a kind narrows" above, with better examples than mine. The piano is theirs too: the standard files it under both stringed and percussion instruments.
 
 There are two differences. In the standard, marking which relation you mean is optional. In this grammar, you can't write a path without doing it. And the standard is stricter about parts. A carburetor isn't filed under cars, because other machines have carburetors too. My plain folder is more relaxed: it holds whatever belongs to a thing, whether that's a part, a setting or a helper.
 
@@ -299,8 +312,6 @@ I like this grammar, so I'm not its best judge. Here is what speaks against it, 
 **Nobody has measured it.** I move through my own files faster than I used to. But I also built the structure, and I know where everything is. A fair test would take people who know neither project, give them ten files to find in one built this way and ten in an ordinary one, and time them. I haven't done that. Until someone does, take the speed as one person's impression. The same goes for quality. I changed several habits at once, and I have no copy of my projects written without them.
 
 **"Belongs to" says little.** A part, a setting, a helper and a function that works on the thing all end up in the plain folder. The plain form really promises only one thing: what's inside is _not_ a kind. I have tried to make paths say more. In `user/login()/credentials`, you can see at once that `login` is a function. I also tested square brackets for arrays and braces for objects. Sometimes it was a little clearer. But every sign is one more thing to learn, one more thing to change when the code changes, and one more thing for tools to trip over. I came back to the two simple forms, because they give the most for the least. Two relations can be learned in a minute, and I doubt that five could.
-
-**A tree has room for one answer.** A piano is a stringed instrument, and it is also a percussion instrument. The thesaurus standard files it under both. Folders make you choose: you pick the branch where the thing lives whole, and the other truth goes unsaid.
 
 **Nothing checks it.** A compiler will tell you that an import is broken. It won't tell you that "not found" is no route. Every path is a claim, and a wrong claim looks as tidy as a right one. The only check is somebody saying the sentence aloud.
 

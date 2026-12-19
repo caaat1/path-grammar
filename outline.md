@@ -5,7 +5,7 @@ Written for working developers, as a long article, in the form of an experience 
 **The claim.** Library science separates "is a kind of" from "is part of". Ordinary folders blur them. This is what happened when I made every path say which one it means.
 
 1. **The blur.** Open a folder called `user` and find `admin`, `avatar` and `settings`. An admin is a user; the other two belong to one. Nothing in the path tells you, so everyone guesses, and each new file is placed by taste. _Drafted in [paper.md](paper.md)._
-2. **The grammar.** Two forms, one test, and names that follow from paths. _Drafted in [paper.md](paper.md)._
+2. **The grammar.** Two forms, one test, one exception for a thing of two kinds, and names that follow from paths. _Drafted in [paper.md](paper.md)._
 3. **What already exists.** Librarians separate the two relations, but not in folders; people use both in folders, unmarked; programmers tie names to paths. See [source.md](source.md). _Drafted in [paper.md](paper.md)._
 4. **Cases from real projects.** _Drafted in [paper.md](paper.md)._
    - "Not found" is no route, so its handler doesn't sit among the routes.
@@ -21,7 +21,7 @@ Written for working developers, as a long article, in the form of an experience 
 ## Open
 
 - Once the projects behind section 4 are finished, link to them as live examples.
-- Does "Say it once" in section 2 state the rule correctly?
+- Does "Say it once" in section 2, with its exception, state the rule correctly?
 - Should the `user` example give way to a real one, such as `url/pathname` beside `url/(pathname)/rooted`?
 - Section 7 needs the methodist's consent, and notes taken while the adoption is fresh.
 - Section 8 would gain from a small measurement, such as the time to find ten files in a structured project and in an ordinary one.
