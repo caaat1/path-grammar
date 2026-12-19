@@ -255,7 +255,7 @@ user/
   avatar/          belongs to a user
 ```
 
-The attraction is that everything about a user lives in one place. Move or delete the folder, and its kinds go with it, with no twin to forget or misspell. But the extra folder needs a name, and `_` doesn't say what it holds. A word like `kind` would, but it could also be a real name. And the folder appears in the path at every step down through kinds: `(user)/(admin)/regional` becomes `user/_/admin/_/regional`. In the two projects I checked, an average file would sit three folders deeper. I delete a module now and then, but I read paths all day, and `(user)/admin` reads better to me.
+The attraction is that everything about a user lives in one place. Move or delete the folder, and its kinds go with it, with no twin to forget or misspell. But the extra folder needs a name, and `_` doesn't say what it holds. I considered it for the other side too: an underscore suggests something internal, so what belongs to a user could go in there, with the kinds outside. A mark that fits both sides doesn't tell you which one you're looking at. A word like `kind` would, but it could also be a real name. And with the kinds inside, the folder appears in the path at every step down through them: `(user)/(admin)/regional` becomes `user/_/admin/_/regional`. In the two projects I checked, an average file would sit three folders deeper. I delete a module now and then, but I read paths all day, and `(user)/admin` reads better to me.
 
 ### What the two suggested marks cost
 
