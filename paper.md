@@ -31,7 +31,7 @@ This article is about what happened when I gave it a place, and made every path 
 
 It is a report, not a standard. I'll show you the grammar, some cases where it helped and one where it went wrong, and two ways to write it down. One of those uses parentheses in folder names. If you know them from Next.js or SvelteKit, set that meaning aside for now, because here they mean something else.
 
-I wrote this with an AI assistant. The grammar and the experience are mine. The assistant drafted the text, looked for related work and tested the marks, and I steered it and approved every section. It also appears in one of the cases, and not at its best.
+I wrote this with an AI assistant. The grammar and the experience are mine. The assistant drafted the text, looked for related work, tested the marks and did the counting, and I steered it and approved every section. It also appears in one of the cases, and not at its best.
 
 ## The grammar
 
@@ -57,7 +57,7 @@ user/
 
 **Say it once.** An admin's avatar is also an image, but `(user)/admin/avatar` doesn't have to say so. Each thing states what it is in one place, on the branch where it lives whole. Anything below that is simply placed with its owner.
 
-**Names follow paths.** Join the words of the path, drop the parentheses, and you have the name. What a function does comes last in the path and first in its name.
+**Names follow paths.** Join the words of the path, drop the parentheses, and you have the name. A file called `type.ts` or `function.ts` adds no word to the name. It only says what sort of thing is inside. What a function does comes last in the path and first in its name.
 
 | Path                            | Name            |
 | ------------------------------- | --------------- |
@@ -104,7 +104,7 @@ Researchers have watched how people use folders for decades, and both relations 
 
 In [one study](https://digital.lib.washington.edu/dspace/handle/1773/2031), project folders were mostly a project broken into its parts. A folder for planning a wedding held one folder for each thing to decide. In [another](https://doi.org/10.1093/iwc/iww042), some people grouped files by what they were, such as music or photographs, while others made a folder for each element of a project. Many of those stayed empty for as long as the study ran. They were there to show what the project would need.
 
-One participant described his project folders as "like a taxonomy of things". A taxonomy is made of kinds. His folders, as I read the study, were made of parts. I don't think he was confused. He simply had no way to write the difference down, and neither does anyone else who uses ordinary folders.
+One participant described his project folders as being like a "taxonomy of things". A taxonomy is made of kinds. His folders, as I read the study, were made of parts. I don't think he was confused. He simply had no way to write the difference down, and neither does anyone else who uses ordinary folders.
 
 ### Programmers
 
@@ -176,15 +176,15 @@ None of these questions was about folders. One was about what counts as a route,
 
 ## What it adds up to
 
-So far I've talked about finding things. Over time, though, the code itself changed. I think it got better, and I think I know some of the reasons.
+The cases show single moments. Over time, the code as a whole changed too. I think it got better, and I think I know some of the reasons.
 
 **One small question, asked everywhere.** The split has only two sides, and placing one folder decides very little. But the two projects I checked hold almost 1,200 folders inside other folders, and each is an answer to the same question. Most answers take a second. Now and then there isn't one, and it turns out that the code is mixing two things, as in the cases above. It's good to learn that early, while it's still cheap to fix.
 
-**Doubt multiplies with depth.** Without marks, a folder inside another can be read in two ways. One level more makes four, then eight. A typical file in those projects sits four steps deep, which makes sixteen readings. The words rule out most of them. But suppose you judge each step right nine times out of ten: you'd still get the whole path right only two times out of three. With marks, every step says what it means, however deep you go. A step can still be wrong, and then it misleads everything below it. But you can check each one by itself.
+**Doubt multiplies with depth.** Without marks, a folder inside another can be read in two ways. One level more makes four, then eight. A typical file in those projects sits four steps deep, which makes sixteen readings. The words rule out most of them. But suppose you judge each step right nine times out of ten: you'd still get the whole path right only two times out of three. With marks, every step says which of the two it is, however deep you go. A step can still be wrong, and then it misleads everything below it. But you can check each one by itself.
 
 **Speed and quality feed each other.** When things are easy to find, I look instead of guessing, and I don't write again what already exists.
 
-**It doesn't work alone.** Names that follow paths, one idea per folder and strict automatic checks all lean on each other. I can't say how much each of them contributes.
+**It doesn't work alone.** Names that follow paths, one idea per folder and strict automatic checks of the code itself all lean on each other. I can't say how much each of them contributes.
 
 ## Notation
 
@@ -197,7 +197,7 @@ Both say "an admin is a user". I also tried a plus sign for a short while, and o
 
 A good mark should do four things:
 
-- **read** as "these are kinds of X" without a legend;
+- **read** as "these are kinds of X" with as little explanation as possible;
 - **sort** somewhere useful in a file list;
 - **survive** shells, glob patterns, URLs and version control;
 - **stay out of names.** If the mark can't appear in an identifier, a folder can never be confused with a name.
@@ -220,11 +220,11 @@ user/            user=/
 
 So the question is how you move through your files: mostly down through kinds, or mostly across between a thing and its kinds. Whichever you choose, use one mark in a project, not both.
 
-Sorting by spelling isn't a new trick. In [a 2005 study of project folders](https://digital.lib.washington.edu/dspace/handle/1773/2031), some participants put "aa" in front of a folder's name to force it to the top of the list.
+Sorting by spelling isn't a new trick. In the [study with the wedding folder](https://digital.lib.washington.edu/dspace/handle/1773/2031), from 2005, some participants put "aa" in front of a folder's name to force it to the top of the list.
 
 ### Where the mark sits
 
-Parentheses wrap the name and the equals sign follows it. A mark can also lead the name, or join two names into one:
+Parentheses wrap the name and the equals sign follows it. A mark can also lead the name, join two names into one, or be a folder of its own:
 
 | Position     | Example          | Where it sorts              |
 | ------------ | ---------------- | --------------------------- |
@@ -232,10 +232,11 @@ Parentheses wrap the name and the equals sign follows it. A mark can also lead t
 | **Leading**  | `+node/element`  | before all plain folders    |
 | **Trailing** | `node=/element`  | beside its base, or near it |
 | **Joining**  | `node.element`   | right after its base        |
+| **Nesting**  | `node/_/element` | inside its base             |
 
 So it is mostly the position, not the sign, that decides how a mark sorts. A leading plus gathers the kinds at the top just as parentheses do.
 
-Joining is the odd one out, and I have tried it too. It removes the container altogether. Kinds, and kinds of kinds, stand side by side:
+I have tried joining too. It removes the container altogether. Kinds, and kinds of kinds, stand side by side:
 
 ```text
 node/
@@ -245,7 +246,7 @@ node.element.builtIn/
 
 The whole ladder is visible in one list, in the right order, without opening a single folder. The price is that names grow with every level and repeat what stands above them, and renaming a base means renaming all its kinds. The dot has a problem of its own: to a programmer, `node.element` looks like a property, "the element of a node", which is the opposite of what it should say. Another joining sign might avoid that.
 
-The mark can also be a folder of its own, inside the base. I tried that as well:
+I tried nesting as well. The mark is then a folder of its own, inside the base:
 
 ```text
 user/
@@ -255,7 +256,11 @@ user/
   avatar/          belongs to a user
 ```
 
-The attraction is that everything about a user lives in one place. Move or delete the folder, and its kinds go with it, with no twin to forget or misspell. But the extra folder needs a name, and `_` doesn't say what it holds. I considered it for the other side too: an underscore suggests something internal, so what belongs to a user could go in there, with the kinds outside. A mark that fits both sides doesn't tell you which one you're looking at. A word like `kind` would, but it could also be a real name. A pair of empty signs would too, `()` for the kinds and `{}` for what belongs. I tried those, but in a small font both look like a zero, and some shells trip over them. And with the kinds inside, the folder appears in the path at every step down through them: `(user)/(admin)/regional` becomes `user/_/admin/_/regional`. In the two projects I checked, an average file would sit three folders deeper. I delete a module now and then, but I read paths all day, and `(user)/admin` reads better to me.
+The attraction is that everything about a user lives in one place. Move or delete the folder, and its kinds go with it, with no twin to forget or misspell.
+
+But the extra folder needs a name, and `_` doesn't say what it holds. I considered it for the other side too: an underscore suggests something internal, so what belongs to a user could go in there, with the kinds outside. A mark that fits both sides doesn't tell you which one you're looking at. A word like `kind` would, but it could also be a real name. A pair of empty signs would too, `()` for the kinds and `{}` for what belongs. I tried those, but in a small font both look like a zero, and some shells trip over them.
+
+With the kinds inside, the folder also appears in the path at every step down through them: `(user)/(admin)/regional` becomes `user/_/admin/_/regional`. In the two projects I checked, an average file would sit three folders deeper. I delete a module now and then, but I read paths all day, and `(user)/admin` reads better to me.
 
 ### What the two suggested marks cost
 
@@ -279,7 +284,7 @@ There is one more cost, and it is about people. Next.js and SvelteKit already gi
 
 I tested other marks before settling on these. Perhaps you will see something in them that I missed.
 
-- **A plus sign** passed every test, both trailing (`user+/admin`) and leading (`+user/admin`). The trailing one I tried in real code, the leading one only in tests. Its weakness is that it says nothing by itself: you have to be told that `+` means "kinds".
+- **A plus sign** passed every test, both trailing (`user+/admin`) and leading (`+user/admin`). The trailing one I tried in real code, the leading one only in tests. Every mark has to be explained once, but a plus gives you nothing to remember it by. Parentheses at least look like a container, and an equals sign half says "is".
 - **Plurals** (`users/admin`) read most naturally, until you meet _aircraft_, which is its own plural.
 - **`#`, `%` and `&`** already mean something to URLs or shells, and break there.
 - **`_` and `$`** are allowed in names, so they can't be told apart from one.
@@ -289,7 +294,7 @@ I prefer parentheses today, and I still haven't stopped looking. That is the str
 
 ## Limits
 
-I like this grammar, so I'm not its best judge. Here is what I know speaks against it.
+I like this grammar, so I'm not its best judge. Here is what speaks against it, as far as I know.
 
 **Nobody has measured it.** I move through my own files faster than I used to. But I also built the structure, and I know where everything is. A fair test would take people who know neither project, give them ten files to find in one built this way and ten in an ordinary one, and time them. I haven't done that. Until someone does, take the speed as one person's impression. The same goes for quality. I changed several habits at once, and I have no copy of my projects written without them.
 
@@ -299,7 +304,7 @@ I like this grammar, so I'm not its best judge. Here is what I know speaks again
 
 **Nothing checks it.** A compiler will tell you that an import is broken. It won't tell you that "not found" is no route. Every path is a claim, and a wrong claim looks as tidy as a right one. The only check is somebody saying the sentence aloud.
 
-**One thing can need two folders.** `user` and `(user)` have to be spelled alike, and nothing ties them together. I use a VS Code extension, [Folder Templates](https://marketplace.visualstudio.com/items?itemName=huuums.vscode-fast-folder-structure), set up to create both from a single word. When I've made the pair by hand, I have sometimes mistyped one of them. It never got far. My spell checker doesn't look at folder names, but it does look at code, and the typo had travelled into the names and the imports. That is a quiet benefit of names that follow paths: each word is written more than once. Only a typo that makes another real word would slip through.
+**One thing can need two folders.** `user` and `(user)` have to be spelled alike, and nothing ties them together. Keeping the kinds [inside the base](#where-the-mark-sits) would, but at a price. I use a VS Code extension, [Folder Templates](https://marketplace.visualstudio.com/items?itemName=huuums.vscode-fast-folder-structure), set up to create both from a single word. When I've made the pair by hand, I have sometimes mistyped one of them. It never got far. My spell checker doesn't look at folder names, but it does look at code, and the typo had travelled into the names and the imports. That is a quiet benefit of names that follow paths: each word is written more than once. Only a typo that makes another real word would slip through.
 
 **It has to be learned.** The rules are few, but they have to be known. I've shown how a mark can be read backwards by someone who had the rules in writing. To a newcomer who hasn't seen them, the parentheses are just noise.
 
