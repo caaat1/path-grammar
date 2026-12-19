@@ -245,6 +245,18 @@ node.element.builtIn/
 
 The whole ladder is visible in one list, in the right order, without opening a single folder. The price is that names grow with every level and repeat what stands above them, and renaming a base means renaming all its kinds. The dot has a problem of its own: to a programmer, `node.element` looks like a property, "the element of a node", which is the opposite of what it should say. Another joining sign might avoid that.
 
+The mark can also be a folder of its own, inside the base. I tried that as well:
+
+```text
+user/
+  _/
+    admin/         an admin is a user
+    guest/         a guest is a user
+  avatar/          belongs to a user
+```
+
+The attraction is that everything about a user lives in one place. Move or delete the folder, and its kinds go with it, with no twin to forget or misspell. But the extra folder needs a name, and `_` doesn't say what it holds. A word like `kind` would, but it could also be a real name. And the folder appears in the path at every step down through kinds: `(user)/(admin)/regional` becomes `user/_/admin/_/regional`. In the two projects I checked, an average file would sit three folders deeper. I delete a module now and then, but I read paths all day, and `(user)/admin` reads better to me.
+
 ### What the two suggested marks cost
 
 |                         | `(user)/admin`           | `user=/admin`     |
