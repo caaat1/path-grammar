@@ -55,9 +55,22 @@ user/
 
 **Paths chain.** Kinds can have kinds, and the marks line up: `(user)/(admin)/regional` says a regional admin is an admin, and so a user. One plain step changes the reading. In `(user)/admin/permission`, the permission belongs to an admin. It isn't a user, however many parentheses stand before it.
 
-**Say it once.** An admin's avatar is also an image, but `(user)/admin/avatar` doesn't have to say so. Each thing states what it is in one place, on the branch where it lives whole. Anything below that is simply placed with its owner.
+**General above, particular below.** What every user has, an admin has too. So `user/avatar` already covers an admin's avatar, and nothing more is needed until there is something special about it. Then that part goes in `(user)/admin/avatar`. And if avatars come in kinds of their own, those get a place as well:
 
-**Two kinds at once.** There is one exception. A piano is a stringed instrument, and it is also a percussion instrument. You don't have to choose. The piano itself still has one place, above both kinds, and each kind gets only the part that concerns it:
+```text
+user/
+  avatar/          any user's avatar
+  (avatar)/
+    generated/     an avatar made from initials
+    uploaded/      an avatar the user has sent
+(user)/
+  admin/
+    avatar/        what's special about an admin's
+```
+
+Avatars now stand in three places, and no two say the same thing. That an admin's avatar is a user's avatar goes without saying, because an admin is a user.
+
+**Two kinds at once.** The same rule helps where a tree seems to force a choice. A piano is a stringed instrument, and it is also a percussion instrument. You don't have to choose. The piano itself still has one place, above both kinds, and each kind gets only the part that concerns it:
 
 ```text
 (instrument)/
