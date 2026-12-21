@@ -21,7 +21,6 @@ Written for working developers, as a long article, in the form of an experience 
 ## Open
 
 - Once the projects behind section 4 are finished, link to them as live examples.
-- Should the `user` example give way to a real one, such as `url/pathname` beside `url/(pathname)/rooted`?
 - Section 7 needs the methodist's consent, and notes taken while the adoption is fresh.
 - Section 8 would gain from a small measurement, such as the time to find ten files in a structured project and in an ordinary one.
 - An appendix for the finer rules: words that stay whole, the rival-name test, index files.
